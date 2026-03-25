@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뮤지컬 엔터테인먼트 산업 전망 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Pretendard:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #080808;
+    --off-black: #111111;
+    --card:    #161616;
+    --border:  rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.18);
+    --white:   #FFFFFF;
+    --off-white: #F0F0F0;
+    --muted:   #888888;
+    --muted2:  #555555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── CURTAIN ── */
+  #curtain {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black);
+  }
+  #curtain .c-left, #curtain .c-right {
+    position: absolute; top: 0; width: 50%; height: 100%;
+    background: #0a0a0a;
+    transition: transform 1.1s cubic-bezier(0.77,0,0.175,1);
+  }
+  #curtain .c-left  { left:0;  transform-origin:left; }
+  #curtain .c-right { right:0; transform-origin:right; }
+  #curtain.open .c-left  { transform: translateX(-100%); }
+  #curtain.open .c-right { transform: translateX(100%); }
+  #c-logo { position:relative; z-index:2; text-align:center; }
+  #c-logo .c-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    font-style: italic;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    animation: pulse 2s ease-in-out infinite alternate;
+  }
+  #c-logo .c-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.35em;
+    margin-top: 0.6rem;
+  }
+  @keyframes pulse { from{opacity:0.6;} to{opacity:1;} }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(8,8,8,0.9);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.1rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transform: translateY(-100%);
+    animation: slideDown 0.5s ease 4s forwards;
+  }
+  @keyframes slideDown { to { transform: translateY(0); } }
+  .nav-logo { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.1rem; color:var(--white); }
+  .nav-links { display:flex; gap:2.2rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.25s; }
+  .nav-links a:hover { color:var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 2.5rem 4rem;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--border) 1px,transparent 1px), linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+  }
+  .hero-glow { position:absolute; top:-15%; left:-5%; width:55vw; height:55vw; background:radial-gradient(circle,rgba(255,255,255,0.035) 0%,transparent 65%); pointer-events:none; }
+  .hero-content { position:relative; z-index:2; max-width:860px; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.22em; color:var(--muted); text-transform:uppercase;
+    border:1px solid var(--border-strong); padding:0.45rem 1rem; margin-bottom:2.2rem;
+    opacity:0; animation:fadeUp 0.7s ease 3.2s forwards;
+  }
+  .hero-tag::before { content:'●'; font-size:0.4rem; color:var(--white); }
+  .hero-title {
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(3.5rem,9vw,8rem);
+    line-height:0.95;
+    color:var(--white);
+    opacity:0; animation:fadeUp 0.8s ease 3.4s forwards;
+    letter-spacing:-0.02em;
+  }
+  .hero-title .italic { font-style:italic; }
+  .hero-title .outline { -webkit-text-stroke:1.5px var(--white); color:transparent; }
+  .hero-desc { font-size:1rem; font-weight:400; color:var(--muted); margin-top:2rem; line-height:1.9; max-width:560px; opacity:0; animation:fadeUp 0.7s ease 3.6s forwards; }
+  .hero-cta { display:flex; gap:0.8rem; margin-top:2.8rem; flex-wrap:wrap; opacity:0; animation:fadeUp 0.7s ease 3.8s forwards; }
+  .btn-white { background:var(--white); color:var(--black); border:none; padding:0.85rem 2rem; font-family:'Pretendard',sans-serif; font-weight:600; font-size:0.82rem; letter-spacing:0.04em; cursor:pointer; transition:all 0.25s; text-decoration:none; display:inline-block; }
+  .btn-white:hover { background:var(--off-white); transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,255,255,0.1); }
+  .btn-ghost { background:transparent; color:var(--white); border:1px solid var(--border-strong); padding:0.85rem 2rem; font-family:'Pretendard',sans-serif; font-weight:500; font-size:0.82rem; letter-spacing:0.04em; cursor:pointer; transition:all 0.25s; text-decoration:none; display:inline-block; }
+  .btn-ghost:hover { border-color:var(--white); transform:translateY(-2px); background:rgba(255,255,255,0.05); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(22px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ── LAYOUT ── */
+  section { padding:6rem 2.5rem; max-width:1160px; margin:0 auto; }
+  .full-divider { height:1px; background:var(--border); }
+
+  /* ── EYEBROW / TITLE ── */
+  .sec-eyebrow { font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.35em; color:var(--muted); text-transform:uppercase; margin-bottom:1.2rem; display:flex; align-items:center; gap:0.8rem; }
+  .sec-eyebrow::before { content:''; width:24px; height:1px; background:var(--muted2); flex-shrink:0; }
+  .sec-title { font-family:'DM Serif Display',serif; font-size:clamp(2rem,4.5vw,3.8rem); font-weight:400; color:var(--white); line-height:1.1; margin-bottom:1.4rem; letter-spacing:-0.02em; }
+  .sec-title em { font-style:italic; }
+  .sec-body { font-size:0.97rem; color:var(--muted); line-height:1.9; max-width:600px; }
+
+  /* ── STAT CARDS ── */
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:3rem; }
+  .stat-card { background:var(--off-black); padding:2.5rem 2rem; position:relative; overflow:hidden; transition:background 0.25s; }
+  .stat-card:hover { background:var(--card); }
+  .stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:var(--white); transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease; }
+  .stat-card:hover::after { transform:scaleX(1); }
+  .stat-num { font-family:'DM Serif Display',serif; font-size:clamp(2.8rem,5vw,3.8rem); color:var(--white); line-height:1; letter-spacing:-0.02em; }
+  .stat-unit { font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--muted); letter-spacing:0.08em; margin-top:0.4rem; }
+  .stat-label { font-size:0.85rem; color:var(--muted); margin-top:1rem; line-height:1.6; }
+  .stat-change { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--white); margin-top:0.6rem; opacity:0.65; }
+
+  /* ── BAR CHART ── */
+  .chart-box { background:var(--off-black); border:1px solid var(--border); padding:2.5rem; margin-top:2rem; }
+  .chart-heading { font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--white); margin-bottom:2rem; }
+  .bar-row { display:flex; align-items:center; gap:1rem; margin-bottom:0.9rem; }
+  .bar-yr { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--muted); width:44px; text-align:right; flex-shrink:0; }
+  .bar-track { flex:1; height:32px; background:rgba(255,255,255,0.04); position:relative; overflow:hidden; }
+  .bar-fill { height:100%; width:0; background:var(--white); transition:width 1.4s cubic-bezier(0.16,1,0.3,1); display:flex; align-items:center; padding-left:0.8rem; }
+  .bar-fill::after { content:attr(data-label); font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--black); font-weight:500; white-space:nowrap; }
+  .bar-fill.dim { background:rgba(255,255,255,0.22); }
+  .bar-fill.dim::after { color:rgba(255,255,255,0.7); }
+
+  /* ── GLOBAL RANK ── */
+  .rank-table { margin-top:2.5rem; }
+  .rank-row { display:flex; align-items:center; gap:1.2rem; padding:1.1rem 1rem; border-bottom:1px solid var(--border); transition:background 0.2s; }
+  .rank-row:hover { background:var(--card); }
+  .rank-n { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--muted2); width:36px; text-align:center; flex-shrink:0; }
+  .rank-n.hl { color:var(--white); }
+  .rank-flag { font-size:1.4rem; }
+  .rank-name { flex:1; font-size:0.95rem; font-weight:500; color:var(--off-white); }
+  .rank-name.hl { color:var(--white); font-weight:700; }
+  .rank-bar-wrap { width:100px; }
+  .rank-bar-track { height:3px; background:rgba(255,255,255,0.08); }
+  .rank-bar-f { height:100%; width:0; background:var(--white); transition:width 1.2s ease 0.4s; }
+  .rank-amt { font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--muted); width:60px; text-align:right; }
+  .rank-amt.hl { color:var(--white); }
+
+  /* ── DONUT ── */
+  .donut-section { display:flex; gap:3rem; align-items:center; flex-wrap:wrap; margin-top:2.5rem; }
+  .donut-wrap { position:relative; width:200px; height:200px; flex-shrink:0; }
+  .donut-svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .donut-mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .donut-mid-n { font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--white); }
+  .donut-mid-l { font-family:'DM Mono',monospace; font-size:0.6rem; color:var(--muted); letter-spacing:0.2em; }
+  .legend-item { display:flex; align-items:center; gap:0.8rem; margin-bottom:0.75rem; }
+  .legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .legend-text { font-size:0.88rem; color:var(--off-white); flex:1; }
+  .legend-pct { font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--muted); }
+
+  /* ── TABS ── */
+  .tab-nav { display:flex; border-bottom:1px solid var(--border); margin-top:3rem; overflow-x:auto; scrollbar-width:none; }
+  .tab-nav::-webkit-scrollbar { display:none; }
+  .tab-btn { padding:0.9rem 1.6rem; background:transparent; border:none; color:var(--muted); font-family:'Pretendard',sans-serif; font-size:0.82rem; font-weight:500; cursor:pointer; white-space:nowrap; transition:color 0.2s; border-bottom:2px solid transparent; position:relative; top:1px; }
+  .tab-btn.active { color:var(--white); border-bottom-color:var(--white); }
+  .tab-btn:hover:not(.active) { color:var(--off-white); }
+  .tab-content { display:none; padding:2.5rem 0; }
+  .tab-content.active { display:block; animation:tabIn 0.35s ease; }
+  @keyframes tabIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+  .tab-h { font-family:'DM Serif Display',serif; font-size:1.5rem; font-style:italic; color:var(--white); margin-bottom:1rem; }
+  .tab-p { font-size:0.95rem; color:var(--muted); line-height:1.9; margin-bottom:2rem; }
+
+  /* ── PROGRESS ── */
+  .prog-item { margin-bottom:1.6rem; }
+  .prog-head { display:flex; justify-content:space-between; margin-bottom:0.5rem; }
+  .prog-name { font-size:0.88rem; color:var(--off-white); font-weight:500; }
+  .prog-val { font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--white); }
+  .prog-track { height:4px; background:rgba(255,255,255,0.07); }
+  .prog-bar { height:100%; background:var(--white); width:0; transition:width 1.4s cubic-bezier(0.16,1,0.3,1) 0.2s; }
+
+  /* ── QUOTE ── */
+  .quote-block { border-left:2px solid var(--white); padding:1.5rem 2rem; margin-top:2rem; background:var(--card); }
+  .quote-text { font-family:'DM Serif Display',serif; font-size:clamp(1rem,2.2vw,1.3rem); font-style:italic; color:var(--white); line-height:1.65; }
+
+  /* ── INFO GRID ── */
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:2rem; }
+  .info-card { background:var(--off-black); padding:1.8rem; transition:background 0.2s; }
+  .info-card:hover { background:var(--card); }
+  .info-eyebrow { font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase; margin-bottom:0.5rem; }
+  .info-title { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--white); margin-bottom:0.4rem; }
+  .info-body { font-size:0.82rem; color:var(--muted); line-height:1.7; }
+
+  /* ── AI LIST ── */
+  .ai-item { display:flex; gap:1rem; align-items:flex-start; padding:1.5rem; background:var(--card); border:1px solid var(--border); margin-bottom:1px; }
+  .ai-icon { font-size:1.3rem; flex-shrink:0; margin-top:0.1rem; }
+  .ai-title { font-family:'DM Serif Display',serif; font-style:italic; font-size:1rem; color:var(--white); margin-bottom:0.3rem; }
+  .ai-body { font-size:0.84rem; color:var(--muted); line-height:1.75; }
+
+  /* ── ACCORDION ── */
+  .acc-wrap { margin-top:1.5rem; }
+  .acc-item { border-bottom:1px solid var(--border); }
+  .acc-head { padding:1.4rem 0; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+  .acc-head:hover .acc-q { color:var(--white); }
+  .acc-q { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.05rem; color:var(--off-white); transition:color 0.2s; }
+  .acc-ico { font-family:'DM Mono',monospace; font-size:1.1rem; color:var(--white); transition:transform 0.3s; flex-shrink:0; margin-left:1rem; }
+  .acc-item.open .acc-ico { transform:rotate(45deg); }
+  .acc-body { max-height:0; overflow:hidden; transition:max-height 0.45s cubic-bezier(0.16,1,0.3,1); }
+  .acc-inner { padding-bottom:1.3rem; font-size:0.88rem; color:var(--muted); line-height:1.9; }
+
+  /* ── STRATEGY ── */
+  .strat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:3rem; }
+  .strat-card { background:var(--off-black); padding:2.2rem; position:relative; overflow:hidden; transition:background 0.25s; }
+  .strat-card:hover { background:var(--card); }
+  .strat-card::before { content:attr(data-n); font-family:'DM Serif Display',serif; font-size:5rem; color:rgba(255,255,255,0.04); position:absolute; top:0.5rem; right:1.2rem; line-height:1; }
+  .strat-icon { font-size:1.6rem; margin-bottom:1rem; }
+  .strat-title { font-family:'DM Serif Display',serif; font-size:1.2rem; color:var(--white); margin-bottom:0.7rem; }
+  .strat-desc { font-size:0.85rem; color:var(--muted); line-height:1.8; }
+  .strat-tag { display:inline-block; margin-top:1.2rem; padding:0.28rem 0.75rem; border:1px solid var(--border-strong); font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.12em; color:var(--muted); text-transform:uppercase; }
+
+  /* ── TIMELINE ── */
+  .timeline { margin-top:2.5rem; position:relative; }
+  .timeline::before { content:''; position:absolute; left:72px; top:0; bottom:0; width:1px; background:var(--border); }
+  .tl-item { display:flex; gap:2rem; margin-bottom:2.8rem; opacity:0; transform:translateY(16px); transition:opacity 0.6s ease,transform 0.6s ease; }
+  .tl-item.visible { opacity:1; transform:translateY(0); }
+  .tl-yr { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--muted2); width:52px; text-align:right; flex-shrink:0; padding-top:0.1rem; }
+  .tl-yr.current { color:var(--white); }
+  .tl-dot { width:10px; height:10px; border-radius:50%; background:var(--muted2); border:2px solid var(--black); flex-shrink:0; margin-top:0.35rem; }
+  .tl-dot.current { background:var(--white); box-shadow:0 0 0 4px rgba(255,255,255,0.12); }
+  .tl-dot.future { background:transparent; border-color:var(--muted2); }
+  .tl-title { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.05rem; color:var(--white); margin-bottom:0.4rem; }
+  .tl-desc { font-size:0.85rem; color:var(--muted); line-height:1.8; }
+
+  /* ── CAROUSEL ── */
+  .carousel-wrap { overflow:hidden; margin-top:2rem; }
+  .carousel-track { display:flex; gap:1.2rem; transition:transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+  .ins-card { background:var(--off-black); border:1px solid var(--border); padding:2rem; min-width:320px; flex-shrink:0; transition:border-color 0.25s; }
+  .ins-card:hover { border-color:var(--border-strong); }
+  .ins-cat { font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.25em; color:var(--muted); text-transform:uppercase; margin-bottom:1rem; }
+  .ins-text { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.05rem; color:var(--white); line-height:1.65; margin-bottom:1.5rem; }
+  .ins-src { font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted2); }
+  .carousel-ctrl { display:flex; gap:0.5rem; margin-top:1.5rem; }
+  .car-btn { width:40px; height:40px; background:transparent; border:1px solid var(--border); color:var(--white); font-size:1rem; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; }
+  .car-btn:hover { border-color:var(--white); background:rgba(255,255,255,0.06); }
+
+  /* ── FOOTER ── */
+  footer { border-top:1px solid var(--border); padding:3rem 2.5rem; text-align:center; }
+  .ft-logo { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.4rem; color:var(--white); margin-bottom:0.5rem; }
+  .ft-note { font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--muted2); letter-spacing:0.1em; line-height:1.8; }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.3em; color:var(--muted2); display:flex; flex-direction:column; align-items:center; gap:0.4rem; opacity:0; animation:scrollBounce 2.5s ease 5s infinite; }
+  .scroll-hint::after { content:'↓'; }
+  @keyframes scrollBounce { 0%,100%{opacity:0;transform:translateX(-50%) translateY(0)} 40%{opacity:0.5;} 60%{opacity:0.5;transform:translateX(-50%) translateY(6px)} }
+
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    section{padding:4rem 1.5rem;}
+    .timeline::before{left:50px;}
+    .tl-yr{width:36px;font-size:1rem;}
+    .ins-card{min-width:270px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- CURTAIN -->
+<div id="curtain">
+  <div class="c-left"></div>
+  <div class="c-right"></div>
+  <div id="c-logo">
+    <div class="c-big">Musical Industry</div>
+    <div class="c-sub">OUTLOOK &amp; STRATEGY REPORT 2026</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Musical Industry</div>
+  <ul class="nav-links">
+    <li><a href="#market">시장 현황</a></li>
+    <li><a href="#global">글로벌 순위</a></li>
+    <li><a href="#trends">트렌드</a></li>
+    <li><a href="#strategy">미래 전략</a></li>
+    <li><a href="#outlook">로드맵</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🎭 Musical Entertainment Industry Report 2026</div>
+    <h1 class="hero-title">
+      무대가<br>
+      <span class="italic">미래를</span><br>
+      <span class="outline">만든다</span>
+    </h1>
+    <p class="hero-desc">한국 뮤지컬 시장 1조원 시대 진입, K-뮤지컬의 브로드웨이 진출, 기술 융합의 새 물결—격동하는 엔터테인먼트 생태계 속 뮤지컬 산업의 현재와 미래를 분석합니다.</p>
+    <div class="hero-cta">
+      <a href="#market" class="btn-white">시장 분석 보기</a>
+      <a href="#strategy" class="btn-ghost">미래 전략 →</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="sec-eyebrow">01 / Market Overview</div>
+  <h2 class="sec-title">한국 뮤지컬 시장<br><em>현황과 성장</em></h2>
+  <p class="sec-body">팬데믹 이후 강력한 회복세를 보인 공연 시장은 2025년 총 티켓 판매액 1조 7,326억 원을 기록하며 영화 산업을 추월했습니다. 뮤지컬은 7.2% 성장하며 4,989억 원의 매출을 달성했습니다.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num" data-target="4989">0</div>
+      <div class="stat-unit">억 원 — 2025년 뮤지컬 매출</div>
+      <div class="stat-label">전체 공연 시장 내 최다 예매 장르</div>
+      <div class="stat-change">▲ +7.2% YoY</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="17326">0</div>
+      <div class="stat-unit">억 원 — 공연 시장 총 규모</div>
+      <div class="stat-label">2025년 전년 대비 18.8% 성장, 역대 최대치</div>
+      <div class="stat-change">▲ +18.8% YoY</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="4">0</div>
+      <div class="stat-unit">위 — 세계 뮤지컬 시장 규모</div>
+      <div class="stat-label">미국 · 영국 · 일본에 이은 글로벌 4위</div>
+      <div class="stat-change">◆ World TOP 4</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="40">0</div>
+      <div class="stat-unit">편 이상 — 2025년 창작 뮤지컬</div>
+      <div class="stat-label">브로드웨이보다 많은 창작 뮤지컬 제작 수</div>
+      <div class="stat-change">▲ 역대 최다 기록</div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-heading">한국 뮤지컬 시장 매출 추이 (억 원)</div>
+    <div id="barChart">
+      <div class="bar-row"><div class="bar-yr">2015</div><div class="bar-track"><div class="bar-fill dim" data-width="38" data-label="1,975억"></div></div></div>
+      <div class="bar-row"><div class="bar-yr">2019</div><div class="bar-track"><div class="bar-fill dim" data-width="52" data-label="2,710억"></div></div></div>
+      <div class="bar-row"><div class="bar-yr">2022</div><div class="bar-track"><div class="bar-fill dim" data-width="82" data-label="4,249억"></div></div></div>
+      <div class="bar-row"><div class="bar-yr">2023</div><div class="bar-track"><div class="bar-fill dim" data-width="88" data-label="4,591억"></div></div></div>
+      <div class="bar-row"><div class="bar-yr">2024</div><div class="bar-track"><div class="bar-fill dim" data-width="92" data-label="4,653억(추정)"></div></div></div>
+      <div class="bar-row"><div class="bar-yr">2025</div><div class="bar-track"><div class="bar-fill" data-width="100" data-label="4,989억 ★"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- GLOBAL -->
+<section id="global">
+  <div class="sec-eyebrow">02 / Global Standing</div>
+  <h2 class="sec-title">세계 뮤지컬<br><em>시장 순위</em></h2>
+  <p class="sec-body">한국은 세계 4위 뮤지컬 시장으로, 인구 대비 뮤지컬 소비 밀도는 세계 최고 수준입니다.</p>
+
+  <div class="donut-section">
+    <div class="donut-wrap">
+      <svg class="donut-svg" viewBox="0 0 100 100" id="donutSvg"></svg>
+      <div class="donut-mid">
+        <div class="donut-mid-n">4위</div>
+        <div class="donut-mid-l">KOREA</div>
+      </div>
+    </div>
+    <div id="donutLegend"></div>
+  </div>
+
+  <div class="rank-table">
+    <div class="rank-row"><div class="rank-n">1</div><div class="rank-flag">🇺🇸</div><div class="rank-name">미국 (브로드웨이)</div><div class="rank-bar-wrap"><div class="rank-bar-track"><div class="rank-bar-f" data-w="100"></div></div></div><div class="rank-amt">~$1.8B</div></div>
+    <div class="rank-row"><div class="rank-n">2</div><div class="rank-flag">🇬🇧</div><div class="rank-name">영국 (웨스트엔드)</div><div class="rank-bar-wrap"><div class="rank-bar-track"><div class="rank-bar-f" data-w="68"></div></div></div><div class="rank-amt">~$1.2B</div></div>
+    <div class="rank-row"><div class="rank-n">3</div><div class="rank-flag">🇯🇵</div><div class="rank-name">일본</div><div class="rank-bar-wrap"><div class="rank-bar-track"><div class="rank-bar-f" data-w="50"></div></div></div><div class="rank-amt">~$900M</div></div>
+    <div class="rank-row" style="background:rgba(255,255,255,0.03);border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);">
+      <div class="rank-n hl">4</div><div class="rank-flag">🇰🇷</div><div class="rank-name hl">한국 ★ (K-뮤지컬)</div><div class="rank-bar-wrap"><div class="rank-bar-track"><div class="rank-bar-f" data-w="21"></div></div></div><div class="rank-amt hl">~$370M</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- TRENDS -->
+<section id="trends">
+  <div class="sec-eyebrow">03 / Key Trends</div>
+  <h2 class="sec-title">산업을 바꾸는<br><em>5대 트렌드</em></h2>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab(this,'t-tech')">기술 융합</button>
+    <button class="tab-btn" onclick="switchTab(this,'t-kwave')">K-뮤지컬 한류</button>
+    <button class="tab-btn" onclick="switchTab(this,'t-ip')">IP 다각화</button>
+    <button class="tab-btn" onclick="switchTab(this,'t-audience')">관객 변화</button>
+    <button class="tab-btn" onclick="switchTab(this,'t-ai')">AI &amp; 창작</button>
+  </div>
+
+  <div id="t-tech" class="tab-content active">
+    <div class="tab-h">기술과 무대의 융합</div>
+    <p class="tab-p">메타버스 기반 가상 공연, 홀로그램 퍼포먼스, 몰입형 XR 무대 등 첨단 기술이 뮤지컬 경험을 재정의하고 있습니다. 2026년은 기술 융합 공연이 주류로 자리잡는 원년이 될 전망입니다.</p>
+    <div id="progWrap">
+      <div class="prog-item"><div class="prog-head"><span class="prog-name">🎭 몰입형 XR 무대 기술 도입률</span><span class="prog-val">68%</span></div><div class="prog-track"><div class="prog-bar" data-w="68"></div></div></div>
+      <div class="prog-item"><div class="prog-head"><span class="prog-name">🌐 메타버스 온라인 공연 시도</span><span class="prog-val">42%</span></div><div class="prog-track"><div class="prog-bar" data-w="42"></div></div></div>
+      <div class="prog-item"><div class="prog-head"><span class="prog-name">💡 LED / 홀로그램 무대장치 활용</span><span class="prog-val">81%</span></div><div class="prog-track"><div class="prog-bar" data-w="81"></div></div></div>
+      <div class="prog-item"><div class="prog-head"><span class="prog-name">📱 디지털 프로그램 북 전환</span><span class="prog-val">55%</span></div><div class="prog-track"><div class="prog-bar" data-w="55"></div></div></div>
+    </div>
+  </div>
+
+  <div id="t-kwave" class="tab-content">
+    <div class="tab-h">K-뮤지컬, 브로드웨이를 노린다</div>
+    <p class="tab-p">오디컴퍼니의 &lt;위대한 개츠비&gt;가 브로드웨이에서 매주 100만 달러 이상의 수익을 내고, &lt;어쩌면 해피엔딩&gt;이 글로벌 시장에 진출하면서 K-뮤지컬의 국제화가 본격화되고 있습니다.</p>
+    <div class="quote-block"><div class="quote-text">"K-팝이 세계를 정복했듯, K-뮤지컬은 이제 브로드웨이와 웨스트엔드를 향해 나아가고 있다. 문화적 감수성과 탄탄한 제작 역량이 한국 뮤지컬의 가장 강력한 경쟁력이다."</div></div>
+    <div class="info-grid" style="margin-top:2rem;">
+      <div class="info-card"><div class="info-eyebrow">브로드웨이 진출작</div><div class="info-title">위대한 개츠비</div><div class="info-body">주당 $1M+ 수익 달성, K-뮤지컬 글로벌 흥행의 증거</div></div>
+      <div class="info-card"><div class="info-eyebrow">글로벌 오리지널</div><div class="info-title">어쩌면 해피엔딩</div><div class="info-body">한미 크로스컬처 창작, 국제 수상자 캐스팅</div></div>
+      <div class="info-card"><div class="info-eyebrow">2025년 창작 규모</div><div class="info-title">40여 편 제작</div><div class="info-body">브로드웨이 연간 제작 수를 초과한 K-뮤지컬</div></div>
+    </div>
+  </div>
+
+  <div id="t-ip" class="tab-content">
+    <div class="tab-h">IP 다각화 전략</div>
+    <p class="tab-p">영화·드라마·웹툰·게임 등 인기 콘텐츠의 IP를 뮤지컬로 전환하거나, 뮤지컬 IP를 OTT·영화로 역수출하는 멀티플랫폼 전략이 수익성을 높이고 있습니다.</p>
+    <div class="acc-wrap">
+      <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span class="acc-q">🎬 영상 IP → 뮤지컬 전환</span><span class="acc-ico">+</span></div><div class="acc-body"><div class="acc-inner">알라딘, 라이온 킹 등 글로벌 영화 IP와 함께 국내 인기 드라마·웹툰의 무대화가 활발히 진행되고 있습니다. 기존 팬덤을 바탕으로 안정적 관객 확보가 가능합니다.</div></div></div>
+      <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span class="acc-q">📺 뮤지컬 IP → OTT · 영상화</span><span class="acc-ico">+</span></div><div class="acc-body"><div class="acc-inner">공연 실황 중계, OTT 독점 공개, 글로벌 스트리밍 플랫폼과의 파트너십으로 물리적 공연장의 한계를 넘어선 수익 창출 모델이 확산되고 있습니다.</div></div></div>
+      <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span class="acc-q">🎵 스타 캐스팅과 팬덤 경제</span><span class="acc-ico">+</span></div><div class="acc-body"><div class="acc-inner">K팝 아이돌과 유명 배우의 뮤지컬 출연이 새로운 관객층을 유입시키고 있습니다. 아이돌 팬덤이 뮤지컬 시장의 주요 소비층으로 부상했습니다.</div></div></div>
+      <div class="acc-item"><div class="acc-head" onclick="toggleAcc(this)"><span class="acc-q">🛍️ MD · 굿즈 파생 수익</span><span class="acc-ico">+</span></div><div class="acc-body"><div class="acc-inner">공연 관련 공식 MD, 포토카드, 디지털 콜렉터블 등 IP 기반 파생 수익이 중요한 독립 수익원으로 성장하고 있습니다.</div></div></div>
+    </div>
+  </div>
+
+  <div id="t-audience" class="tab-content">
+    <div class="tab-h">관객 구조의 변화</div>
+    <p class="tab-p">한국 뮤지컬 관객의 핵심은 20~30대 여성이지만, 아이돌 팬덤과 MZ세대 유입으로 관객 저변이 빠르게 확대되고 있습니다.</p>
+    <div class="info-grid">
+      <div class="info-card"><div class="info-eyebrow">Core Audience</div><div class="info-title">20~30대 여성 👩‍🎤</div><div class="info-body">티켓 파워의 절대적 중심, 반복 관람 문화 형성의 주역</div></div>
+      <div class="info-card"><div class="info-eyebrow">Growing Segment</div><div class="info-title">아이돌 팬덤 MZ 🎪</div><div class="info-body">K팝 스타의 뮤지컬 진출로 새 관객층이 급격히 유입 중</div></div>
+      <div class="info-card"><div class="info-eyebrow">Emerging Market</div><div class="info-title">글로벌 K-팬 🌍</div><div class="info-body">한국 방문 외국인 공연 관람 증가, 인바운드 관광 연계</div></div>
+    </div>
+  </div>
+
+  <div id="t-ai" class="tab-content">
+    <div class="tab-h">AI가 바꾸는 뮤지컬 창작</div>
+    <p class="tab-p">생성형 AI는 대본·음악 초안 생성, 캐스팅 분석, 관객 데이터 활용 등 다양한 방식으로 뮤지컬 제작 프로세스에 침투하고 있습니다.</p>
+    <div class="ai-item"><div class="ai-icon">🤖</div><div><div class="ai-title">AI 대본 · 가사 보조 도구</div><div class="ai-body">창작자의 아이디어를 바탕으로 대사 변형, 운율 제안, 다국어 번역까지 지원하는 도구가 등장하며 창작 효율성이 증가하고 있습니다.</div></div></div>
+    <div class="ai-item"><div class="ai-icon">📊</div><div><div class="ai-title">데이터 기반 캐스팅 및 흥행 예측</div><div class="ai-body">관객 구매 데이터, SNS 반응, 스트리밍 지표를 분석해 캐스팅 최적화와 흥행 가능성을 예측하는 시스템이 도입되고 있습니다.</div></div></div>
+    <div class="ai-item"><div class="ai-icon">🎨</div><div><div class="ai-title">AI 무대 디자인 시뮬레이션</div><div class="ai-body">3D 렌더링과 AI를 결합해 조명, 세트, 의상을 사전 시뮬레이션하여 제작 비용을 절감하고 창의적 실험의 폭을 넓히고 있습니다.</div></div></div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="sec-eyebrow">04 / Future Strategy</div>
+  <h2 class="sec-title">뮤지컬 산업<br><em>6대 미래 전략</em></h2>
+  <p class="sec-body">급변하는 소비 트렌드와 기술 환경에 대응하기 위한 뮤지컬 엔터테인먼트 산업의 핵심 전략을 제시합니다.</p>
+
+  <div class="strat-grid">
+    <div class="strat-card" data-n="01"><div class="strat-icon">🌏</div><div class="strat-title">글로벌 IP 수출 전략</div><div class="strat-desc">K-뮤지컬 오리지널 작품의 해외 라이선싱 및 공동 제작 확대. 브로드웨이·웨스트엔드·일본·동남아시아 진출 거점 구축과 현지 파트너십 강화.</div><span class="strat-tag">Global Expansion</span></div>
+    <div class="strat-card" data-n="02"><div class="strat-icon">🤝</div><div class="strat-title">크로스컬처 공동창작</div><div class="strat-desc">한국 작가와 해외 작곡가, 연출가의 협업을 통한 글로벌 감각의 콘텐츠 개발. 문화적 차이를 강점으로 전환하는 '크로스컬처 뮤지컬' 모델 정립.</div><span class="strat-tag">Co-Creation</span></div>
+    <div class="strat-card" data-n="03"><div class="strat-icon">📱</div><div class="strat-title">디지털 멀티플랫폼 확장</div><div class="strat-desc">공연 실황의 OTT 스트리밍, 숏폼 콘텐츠화, NFT 디지털 수집품 발행 등을 통해 공연장 밖에서도 수익을 창출하는 360° 콘텐츠 전략 구축.</div><span class="strat-tag">Multi-Platform</span></div>
+    <div class="strat-card" data-n="04"><div class="strat-icon">🏛️</div><div class="strat-title">전용 인프라 확충</div><div class="strat-desc">수도권 집중 현상 해소를 위한 지방 뮤지컬 전용 극장 건립. 2024년 뮤지컬산업진흥법을 활용한 중소극장 창작 뮤지컬 지원 체계 강화.</div><span class="strat-tag">Infrastructure</span></div>
+    <div class="strat-card" data-n="05"><div class="strat-icon">🎯</div><div class="strat-title">데이터 기반 관객 개발</div><div class="strat-desc">빅데이터로 관객 소비 패턴을 분석해 맞춤형 마케팅, 다이나믹 프라이싱, 개인화 추천 시스템을 도입. 잠재 관객의 첫 경험을 설계하는 전략 강화.</div><span class="strat-tag">Data Strategy</span></div>
+    <div class="strat-card" data-n="06"><div class="strat-icon">⚙️</div><div class="strat-title">기술 융합 공연 개발</div><div class="strat-desc">홀로그램, XR, AI 실시간 번역, 몰입형 사운드 시스템 등 첨단 기술을 활용한 '하이브리드 공연' 포맷 개발로 글로벌 관광 콘텐츠로의 도약.</div><span class="strat-tag">Tech Integration</span></div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- OUTLOOK -->
+<section id="outlook">
+  <div class="sec-eyebrow">05 / Future Outlook</div>
+  <h2 class="sec-title">K-뮤지컬<br><em>성장 로드맵</em></h2>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-yr">2024</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-title">뮤지컬산업진흥법 상정 &amp; 브로드웨이 첫 진출</div><div class="tl-desc">법적 지원 기반 마련과 함께 &lt;위대한 개츠비&gt;의 브로드웨이 성공으로 K-뮤지컬의 글로벌 가능성이 공식 증명된 해.</div></div></div>
+    <div class="tl-item"><div class="tl-yr">2025</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-title">창작 뮤지컬 폭발적 성장 &amp; 매출 5천억 근접</div><div class="tl-desc">40여 편의 창작 뮤지컬 제작, 공연 시장 1조 7,326억 원 달성. 한국뮤지컬학회 설립으로 학문적 기반 구축.</div></div></div>
+    <div class="tl-item"><div class="tl-yr current">2026</div><div class="tl-dot current"></div><div class="tl-content"><div class="tl-title">기술 융합 원년 &amp; 아시아 허브 도약 ★ 현재</div><div class="tl-desc">메타버스·XR 공연 상용화, 아시아 권역 K-뮤지컬 라이선싱 확대, 인바운드 공연 관광 전략 강화. 수익성 개선이 핵심 과제.</div></div></div>
+    <div class="tl-item"><div class="tl-yr">2027</div><div class="tl-dot future"></div><div class="tl-content"><div class="tl-title">글로벌 멀티플렉스 뮤지컬 허브 구축 (목표)</div><div class="tl-desc">서울을 아시아 뮤지컬 투어의 중심 도시로 성장시키고, 브로드웨이·웨스트엔드와 동등한 오리지널 IP 수출국 위상 확립.</div></div></div>
+    <div class="tl-item"><div class="tl-yr">2030</div><div class="tl-dot future"></div><div class="tl-content"><div class="tl-title">K-뮤지컬 세계 3위 시장 목표</div><div class="tl-desc">글로벌 투어, OTT 영상화, AI 기반 글로벌 콘텐츠 제작을 통해 한국 뮤지컬 시장을 글로벌 Top 3 규모로 성장시키는 장기 비전.</div></div></div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- INSIGHTS -->
+<section>
+  <div class="sec-eyebrow">06 / Key Insights</div>
+  <h2 class="sec-title">주목해야 할<br><em>핵심 인사이트</em></h2>
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carTrack">
+      <div class="ins-card"><div class="ins-cat">Market Data</div><div class="ins-text">"2025년 공연 시장 총 판매액은 1조 7,326억 원—처음으로 영화 산업 매출을 넘어섰다."</div><div class="ins-src">예술경영지원센터, 2025년 공연시장 분석 보고서</div></div>
+      <div class="ins-card"><div class="ins-cat">Global Trend</div><div class="ins-text">"팬데믹이 OTT를 키웠지만, 공연만큼은 대체할 수 없었다—엔데믹 후 뮤지컬 관람은 더욱 강력해졌다."</div><div class="ins-src">나무위키 뮤지컬 페이지, 2025</div></div>
+      <div class="ins-card"><div class="ins-cat">K-Musical Wave</div><div class="ins-text">"한국의 뮤지컬 창작 건수는 이미 브로드웨이를 추월했다—이제 필요한 것은 글로벌 품질 기준의 확보다."</div><div class="ins-src">뮤지컬학회 발기인 대회, 2025.08</div></div>
+      <div class="ins-card"><div class="ins-cat">Technology</div><div class="ins-text">"기술 융합 몰입형 공연, 메타버스 기반 가상 공연—새로운 관람 경험이 2026년 뮤지컬 시장의 판도를 바꾼다."</div><div class="ins-src">데일리연합, 2026년 뮤지컬 시장 전망</div></div>
+      <div class="ins-card"><div class="ins-cat">Audience Insight</div><div class="ins-text">"뮤지컬은 20~30대 여성의 티켓 파워가 압도적이다—이 핵심 층을 잡는 자가 시장을 지배한다."</div><div class="ins-src">예술의전당 공연 관람 데이터 분석, 2024</div></div>
+      <div class="ins-card"><div class="ins-cat">Strategy</div><div class="ins-text">"변화하는 소비 트렌드를 읽고 유연하게 대응하는 것—그것이 2026년 뮤지컬 산업 생존의 핵심 트리거다."</div><div class="ins-src">데일리연합, 2026년 생존 전략 분석</div></div>
+    </div>
+  </div>
+  <div class="carousel-ctrl">
+    <button class="car-btn" onclick="moveCar(-1)">←</button>
+    <button class="car-btn" onclick="moveCar(1)">→</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">Musical Industry Outlook 2026</div>
+  <p class="ft-note">K-뮤지컬 엔터테인먼트 산업 전망 &amp; 미래 전략 보고서</p>
+  <p class="ft-note" style="margin-top:0.4rem;opacity:0.35;">DATA SOURCES: 예술경영지원센터 · 문화체육관광부 · PwC Global E&amp;M Outlook · Deloitte Korea · KOPIS</p>
+</footer>
+
+<script>
+/* CURTAIN */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('curtain').classList.add('open');
+    setTimeout(() => document.getElementById('curtain').style.display = 'none', 1400);
+  }, 2000);
+});
+
+/* COUNTER */
+function animateCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target, dur = 2000, start = performance.now();
+    const tick = t => {
+      const p = Math.min((t-start)/dur,1), e = 1-Math.pow(1-p,4);
+      el.textContent = Math.floor(e*target).toLocaleString('ko-KR');
+      if(p<1) requestAnimationFrame(tick); else el.textContent = target.toLocaleString('ko-KR');
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+/* BARS */
+function animateBars() { document.querySelectorAll('.bar-fill').forEach(b => setTimeout(()=>b.style.width=b.dataset.width+'%',200)); }
+function animateRankBars() { document.querySelectorAll('.rank-bar-f').forEach(b => setTimeout(()=>b.style.width=b.dataset.w+'%',300)); }
+function animateProgress() { document.querySelectorAll('.prog-bar').forEach(b => setTimeout(()=>b.style.width=b.dataset.w+'%',200)); }
+
+/* DONUT */
+function initDonut() {
+  const data = [{label:'미국',pct:44,color:'#FFFFFF'},{label:'영국',pct:29,color:'#AAAAAA'},{label:'일본',pct:22,color:'#666666'},{label:'한국',pct:9,color:'#333333'},{label:'기타',pct:8,color:'#1E1E1E'}];
+  const svg = document.getElementById('donutSvg'), leg = document.getElementById('donutLegend');
+  const cx=50,cy=50,r=35,sw=16,circ=2*Math.PI*r;
+  let off=0; svg.innerHTML=''; leg.innerHTML='';
+  const bg=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  bg.setAttribute('cx',cx);bg.setAttribute('cy',cy);bg.setAttribute('r',r);bg.setAttribute('fill','none');bg.setAttribute('stroke','rgba(255,255,255,0.06)');bg.setAttribute('stroke-width',sw);
+  svg.appendChild(bg);
+  data.forEach((d,i)=>{
+    const len=(d.pct/100)*circ, c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('fill','none');c.setAttribute('stroke',d.color);c.setAttribute('stroke-width',sw);
+    c.setAttribute('stroke-dasharray',`${len} ${circ-len}`);c.setAttribute('stroke-dashoffset',-off);
+    c.style.transition=`stroke-dasharray 1.4s cubic-bezier(0.16,1,0.3,1) ${i*0.12}s`;
+    svg.appendChild(c); off+=len;
+    const li=document.createElement('div'); li.className='legend-item';
+    li.innerHTML=`<div class="legend-dot" style="background:${d.color}"></div><span class="legend-text">${d.label}</span><span class="legend-pct">${d.pct}%</span>`;
+    leg.appendChild(li);
+  });
+}
+
+/* OBSERVERS */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    if(e.target.id==='market'){animateCounters();animateBars();}
+    if(e.target.id==='global'){animateRankBars();initDonut();}
+    io.unobserve(e.target);
+  });
+},{threshold:0.15});
+['market','global'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+
+const tlObs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.25});
+document.querySelectorAll('.tl-item').forEach(el=>tlObs.observe(el));
+
+const progObs = new IntersectionObserver(entries=>{if(entries[0].isIntersecting){animateProgress();progObs.unobserve(entries[0].target);}},{threshold:0.3});
+const pw=document.getElementById('progWrap'); if(pw)progObs.observe(pw);
+
+/* TABS */
+function switchTab(btn,id){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active'); document.getElementById(id).classList.add('active');
+  if(id==='t-tech')setTimeout(animateProgress,80);
+}
+
+/* ACCORDION */
+function toggleAcc(head){
+  const item=head.parentElement, body=item.querySelector('.acc-body'), open=item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i=>{i.classList.remove('open');i.querySelector('.acc-body').style.maxHeight=null;});
+  if(!open){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+}
+
+/* CAROUSEL */
+let carPos=0;
+function moveCar(dir){
+  const track=document.getElementById('carTrack');
+  const cards=track.querySelectorAll('.ins-card');
+  carPos=Math.max(0,Math.min(carPos+dir,cards.length-2));
+  track.style.transform=`translateX(-${carPos*(320+19)}px)`;
+}
+</script>
+</body>
+</html>
